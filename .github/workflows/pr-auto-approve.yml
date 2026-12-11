@@ -1,6 +1,6 @@
 name: PR Auto-Approve (Copilot)
 
-# Copy this file to .github/workflows/pr-auto-approve.yml in your repository.
+# Copy this file to .github/workflows/auto-approve.yml in your repository.
 # Then set the required variables/secrets (see comments below).
 #
 # CONFIGURATION LIVES IN ACTIONS VARIABLES, not in this file. Every setting
@@ -220,7 +220,7 @@ jobs:
       #   SteerSpec/strspc-pr-review@<40-character SHA> # vX.Y.Z
       # and add a `github-actions` entry to .github/dependabot.yml so the pin is
       # bumped by PR rather than left to age.
-      - uses: SteerSpec/strspc-pr-review@2d4e4e0d58208dbba3fdf3d99ceefdcaf86daaba
+      - uses: SteerSpec/strspc-pr-review@9650b55c70ae830ba9aa5cb03b4660ce16cba221
         with:
           # Required: GitHub login of the bot account that will approve PRs.
           # Keep this expression identical to the loop guard in the if: above.
@@ -240,7 +240,7 @@ jobs:
 
           # Everything below is read from Actions variables (org-level, overridable
           # per repo — see the top of this file). Leave a variable unset to get the
-          # action's default. See the README's Inputs table for each value's format.
+          # action's default. See docs/inputs.md in SteerSpec/strspc-pr-review for each value's format.
 
           # Base branch(es) PRs must target, comma-separated (default: main).
           # Also drives the job if: above.
@@ -270,7 +270,7 @@ jobs:
           # protected-paths-workflows to 'off' to opt out; mode 'approve' also
           # drops them). Add 'rules/**,.strspc/**' plus the scripts, manifests,
           # lockfiles and linter configs those workflows run or read. See
-          # docs/protected-paths.md in this repo.
+          # docs/protected-paths.md in SteerSpec/strspc-pr-review.
           protected-paths: ${{ vars.STRSPC_PR_AUTO_APPROVE_PROTECTED_PATHS }}
           protected-paths-mode: ${{ vars.STRSPC_PR_AUTO_APPROVE_PROTECTED_PATHS_MODE }}
           protected-paths-allowed: ${{ vars.STRSPC_PR_AUTO_APPROVE_PROTECTED_PATHS_ALLOWED }}
