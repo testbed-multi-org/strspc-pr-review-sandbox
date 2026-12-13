@@ -220,7 +220,7 @@ jobs:
       #   SteerSpec/strspc-pr-review@<40-character SHA> # vX.Y.Z
       # and add a `github-actions` entry to .github/dependabot.yml so the pin is
       # bumped by PR rather than left to age.
-      - uses: SteerSpec/strspc-pr-review@247a778527d9fd4933b4472a97073dd57f15d514
+      - uses: SteerSpec/strspc-pr-review@d8d1df02a50788b76af90143643c3f2fd7dff532
         with:
           # Required: GitHub login of the bot account that will approve PRs.
           # Keep this expression identical to the loop guard in the if: above.
